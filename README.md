@@ -58,6 +58,13 @@ The image-processing workflow extracts:
 - top-percentile tumor response traces as a backup for small/diffuse responses;
 - neuron–tumor temporal correlations around the electrical event.
 
+### Illustrative raw signal
+
+The figures below are **synthetic examples** used to demonstrate the processing logic. They are not experimental measurements.
+
+![Representative raw red-neuron and green-tumor fluorescence](figures/01_raw_two_channel.svg)
+
+
 ---
 
 ## Software
@@ -138,6 +145,11 @@ r_p
 ```
 
 A lower/central percentile of these ratios is used to reduce inflation caused by genuine overlapping green tumor responses. An experimentally measured red-only calibration can instead be supplied manually.
+
+### Illustrative effect of spectral correction
+
+![Illustrative red-to-green bleed-through correction](figures/02_bleedthrough_correction.svg)
+
 
 ---
 
@@ -307,6 +319,13 @@ A_{\mathrm{quiet}}
 
 This is the principal operation that converts a strongly declining raw baseline into an approximately flat corrected baseline while preserving event-related peaks.
 
+### Illustrative guarded baseline correction
+
+The example deliberately contains a pronounced downward fluorescence drift. The estimated baseline follows the slow trend while the response windows remain protected.
+
+![Guarded baseline correction preserving the stimulation responses](figures/03_guarded_baseline_correction.svg)
+
+
 ---
 
 ## Optional floor during the second response
@@ -441,6 +460,19 @@ y_{\mathrm{corr}}(t)-\min\left(y_{\mathrm{corr}}\right)
 ```
 
 This transformation is used for visualization and profile averaging. It is **not** the biological response threshold and should not be confused with $\Delta F$ or the robust z-score.
+
+### Display normalization versus event z-score
+
+These two transformations have different purposes: 0–1 normalization compares temporal profile shape, whereas the z-score expresses event magnitude relative to baseline noise.
+
+![Comparison of display normalization and event z-score](figures/04_display_vs_zscore_normalization.svg)
+
+### Worked example
+
+The same illustrative tumor-cell trace is shown before correction, after guarded baseline correction, and after 0–1 display normalization.
+
+![Worked normalization example for one tumor-cell profile](figures/05_worked_example.svg)
+
 
 ---
 
