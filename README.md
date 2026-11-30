@@ -18,7 +18,7 @@ The analysis is therefore separated into:
 - **Stage 1 — raw image quantification**
 - **Stage 2 — trace normalization and cell-line summarization**
 
-> GitHub math note: this README uses GitHub-supported MathJax syntax: \`$...$\` for inline mathematics and \`$$...$$\` for display equations.
+> GitHub math note: this README uses GitHub-supported MathJax syntax: `$...$` for inline mathematics and `$$...$$` for display equations.
 
 ---
 
@@ -44,16 +44,16 @@ The image-processing workflow extracts:
 
 | Step | Main packages | Purpose |
 |---|---|---|
-| ND2 reading | \`nd2\`, \`dask\`, \`numpy\` | lazy access to Nikon ND2 time series and metadata |
-| AVI/TIFF reading | \`opencv-python-headless\`, \`tifffile\`, \`numpy\` | alternative image formats |
-| Registration | \`opencv-python-headless\`, \`numpy\` | phase-correlation drift estimation and affine translation |
-| Segmentation | \`scikit-image\`, \`scipy\`, \`numpy\` | Gaussian filtering, Otsu thresholding, morphology, distance transform and watershed |
-| Red→green correction | \`numpy\` | spectral bleed-through estimation and subtraction |
-| Hotspot detection | \`numpy\`, \`scikit-image\`, \`scipy\` | pixel-wise response maps and connected responsive regions |
-| Trace z-scoring | \`numpy\` | robust MAD-based normalization |
-| QC images / plots | \`matplotlib\`, \`opencv-python-headless\` | static plots and annotated summary movies |
-| CSV / Excel output | Python \`csv\`, \`openpyxl\` | trace tables, metrics and combined workbook |
-| Downstream profile analysis | \`numpy\`, \`matplotlib\` | baseline correction, normalization, classification, averaging and SEM |
+| ND2 reading | `nd2`, `dask`, `numpy` | lazy access to Nikon ND2 time series and metadata |
+| AVI/TIFF reading | `opencv-python-headless`, `tifffile`, `numpy` | alternative image formats |
+| Registration | `opencv-python-headless`, `numpy` | phase-correlation drift estimation and affine translation |
+| Segmentation | `scikit-image`, `scipy`, `numpy` | Gaussian filtering, Otsu thresholding, morphology, distance transform and watershed |
+| Red→green correction | `numpy` | spectral bleed-through estimation and subtraction |
+| Hotspot detection | `numpy`, `scikit-image`, `scipy` | pixel-wise response maps and connected responsive regions |
+| Trace z-scoring | `numpy` | robust MAD-based normalization |
+| QC images / plots | `matplotlib`, `opencv-python-headless` | static plots and annotated summary movies |
+| CSV / Excel output | Python `csv`, `openpyxl` | trace tables, metrics and combined workbook |
+| Downstream profile analysis | `numpy`, `matplotlib` | baseline correction, normalization, classification, averaging and SEM |
 
 No GPU is required.
 
@@ -184,7 +184,7 @@ At the image-analysis stage, a tumor hotspot is considered positive when the con
 
 # Stage 2 — guarded baseline correction
 
-The exported \`*_traces.csv\` files are analysed separately so that normalization can be modified without repeating image registration and segmentation.
+The exported `*_traces.csv` files are analysed separately so that normalization can be modified without repeating image registration and segmentation.
 
 A central problem is the gradual decline in fluorescence during the recording. A conventional centered moving average can distort the 30-s response because future peak values can influence the estimated pre-response baseline.
 
@@ -360,7 +360,7 @@ $$
 \boxed{\Delta F\geq5}
 $$
 
-One tested case corresponds to one \`tumorN_whole\` trace.
+One tested case corresponds to one `tumorN_whole` trace.
 
 The threshold of 5 is an **absolute signal-unit threshold** and should be validated for the instrument, reporter and acquisition settings used in each study.
 
@@ -514,9 +514,9 @@ A red-only control is preferable for final calibration of the bleed-through coef
 
 The repository is intended to contain:
 
-- \`scripts/quantify_red_green_timelapse_hotspots_nd2_v12_resume.py\`
-- \`scripts/plot_nd2_individual_average_and_positive_table.py\`
-- two synthetic \`*_traces.csv\` files for a reproducible downstream test.
+- `scripts/quantify_red_green_timelapse_hotspots_nd2_v12_resume.py`
+- `scripts/plot_nd2_individual_average_and_positive_table.py`
+- two synthetic `*_traces.csv` files for a reproducible downstream test.
 
 The synthetic examples contain a deliberate downward baseline drift. One example contains clear electrical tumor responses, whereas the other contains smaller responses. They are intended to test baseline correction, response classification and model averaging without distributing experimental microscopy data.
 
