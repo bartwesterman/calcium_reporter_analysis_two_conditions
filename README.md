@@ -176,22 +176,22 @@ For time-series comparison, the workflow uses a robust baseline z-score:
 z(t)
 =
 \frac{
-F(t)-\operatorname{median}\left(F_{\mathrm{baseline}}\right)
+F(t)-\mathrm{median}\left(F_{\mathrm{baseline}}\right)
 }{
 1.4826\,
-\operatorname{MAD}\left(F_{\mathrm{baseline}}\right)
+\mathrm{MAD}\left(F_{\mathrm{baseline}}\right)
 }
 ```
 
 with
 
 ```math
-\operatorname{MAD}(x)
+\mathrm{MAD}(x)
 =
-\operatorname{median}
+\mathrm{median}
 \left(
 \left|
-x-\operatorname{median}(x)
+x-\mathrm{median}(x)
 \right|
 \right)
 ```
@@ -258,7 +258,7 @@ A point is considered a candidate peak when
 ```math
 r_i
 >
-\operatorname{median}(r)
+\mathrm{median}(r)
 +
 3\sigma_{\mathrm{quiet}}
 ```
@@ -316,7 +316,7 @@ The initial corrected baseline is
 ```math
 F_{\mathrm{initial}}
 =
-\operatorname{median}
+\mathrm{median}
 \left[
 F_{\mathrm{corr}}(t)
 \right]_{0-20\,\mathrm{s}}
@@ -347,7 +347,7 @@ For an already corrected trace:
 ```math
 \bar{F}_{\mathrm{baseline}}
 =
-\operatorname{mean}
+\mathrm{mean}
 \left[
 F_{\mathrm{corr}}(t)
 \right]_{0-20\,\mathrm{s}}
@@ -393,7 +393,7 @@ The baseline noise is
 ```math
 \sigma_{\mathrm{baseline}}
 =
-\operatorname{SD}
+\mathrm{SD}
 \left[
 F_{\mathrm{corr}}(t)
 \right]_{0-20\,\mathrm{s}}
@@ -460,9 +460,9 @@ At each time point,
 and
 
 ```math
-\operatorname{SEM}(t)
+\mathrm{SEM}(t)
 =
-\frac{\operatorname{SD}(t)}
+\frac{\mathrm{SD}(t)}
 {\sqrt{n(t)}}
 ```
 
