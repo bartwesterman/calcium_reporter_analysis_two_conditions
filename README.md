@@ -18,7 +18,27 @@ The analysis is therefore separated into:
 - **Stage 1 — raw image quantification**
 - **Stage 2 — trace normalization and cell-line summarization**
 
-> GitHub math note: this README uses GitHub-supported MathJax syntax: `$...$` for inline mathematics and `$$...$$` for display equations.
+> GitHub math note: inline mathematics uses `$...# Red-neuron / green-tumor calcium-imaging analysis
+
+This repository describes a two-stage workflow for analysing live-cell calcium-imaging experiments in which **neurons carry a red fluorescent reporter** and **tumor cells carry a green fluorescent reporter**.
+
+The acquisition design assumes an **electrical stimulus at approximately 30–35 s** followed by a **glutamate stimulus around 90–100 s**.
+
+The workflow addresses several practical problems:
+
+1. red neuronal fluorescence can bleed into the green tumor channel;
+2. cells can drift during time-lapse acquisition;
+3. whole-cell tumor averages can miss spatially restricted subcellular responses;
+4. fluorescence traces can show a substantial slow downward baseline drift;
+5. event strength should be expressed relative to baseline noise as well as in absolute signal units;
+6. multiple fields of view need to be combined without counting several derived ROIs from the same tumor cell as independent observations.
+
+The analysis is therefore separated into:
+
+- **Stage 1 — raw image quantification**
+- **Stage 2 — trace normalization and cell-line summarization**
+
+> ; multiline display equations use GitHub's fenced `math` blocks.
 
 ---
 
@@ -65,9 +85,9 @@ No GPU is required.
 
 Small translational movement can create false fluorescence changes at cell borders. Registration estimates a frame displacement
 
-$$
+```math
 (\Delta x,\Delta y)
-$$
+```
 
 between the reference image and each moving frame using OpenCV phase correlation. The inverse translation is then applied to align the frame.
 
@@ -94,7 +114,7 @@ The segmentation is deliberately transparent and should always be checked using 
 
 Red neuronal fluorescence can contaminate the green acquisition channel. The corrected green fluorescence is
 
-$$
+```math
 G_{\mathrm{corr}}(t,p)
 =
 G_{\mathrm{raw}}(t,p)
@@ -105,17 +125,17 @@ R_{\mathrm{raw}}(t,p)
 -
 R_{\mathrm{background}}
 \right]
-$$
+```
 
 where $t$ is time, $p$ is pixel position and $\alpha$ is the red→green bleed-through coefficient.
 
 In automatic mode the coefficient is estimated from strongly red-responsive pixels around the electrical stimulus:
 
-$$
+```math
 r_p
 =
 \frac{\Delta G_p}{\Delta R_p}
-$$
+```
 
 A lower/central percentile of these ratios is used to reduce inflation caused by genuine overlapping green tumor responses. An experimentally measured red-only calibration can instead be supplied manually.
 
@@ -125,22 +145,22 @@ A lower/central percentile of these ratios is used to reduce inflation caused by
 
 For every pixel, the maximum response is compared with its pre-event baseline:
 
-$$
+```math
 \Delta_p
 =
 F_{p,\mathrm{response,max}}
 -
 \bar{F}_{p,\mathrm{baseline}}
-$$
+```
 
 and
 
-$$
+```math
 z_p
 =
 \frac{\Delta_p}
 {\max\left(\sigma_{p,\mathrm{baseline}},\sigma_{\mathrm{floor}}\right)}
-$$
+```
 
 Pixels with a sufficiently high event $z$-value are grouped into connected regions inside each segmented tumor cell.
 
@@ -152,7 +172,7 @@ This allows small responsive subregions to be detected even when averaging over 
 
 For time-series comparison, the workflow uses a robust baseline z-score:
 
-$$
+```math
 z(t)
 =
 \frac{
@@ -161,11 +181,11 @@ F(t)-\operatorname{median}\left(F_{\mathrm{baseline}}\right)
 1.4826\,
 \operatorname{MAD}\left(F_{\mathrm{baseline}}\right)
 }
-$$
+```
 
 with
 
-$$
+```math
 \operatorname{MAD}(x)
 =
 \operatorname{median}
@@ -174,7 +194,7 @@ $$
 x-\operatorname{median}(x)
 \right|
 \right)
-$$
+```
 
 The factor 1.4826 converts MAD to a robust estimate comparable to the standard deviation for approximately normally distributed noise.
 
@@ -196,13 +216,13 @@ The downstream analysis therefore uses a **guarded moving-average baseline**.
 
 Before the electrical-response interval, the baseline is calculated using current and preceding points only:
 
-$$
+```math
 B_i
 =
 \frac{1}{n_i}
 \sum_{j=\max(0,i-w+1)}^{i}
 F_j
-$$
+```
 
 with a default window size of $w=9$ points.
 
@@ -216,14 +236,14 @@ The default protected interval is 28–40 s.
 
 Response values inside this interval are excluded from slow-trend estimation. The baseline is bridged between the points on either side:
 
-$$
+```math
 B(t)
 =
 B_L
 +
 \left(B_R-B_L\right)
 \frac{t-t_L}{t_R-t_L}
-$$
+```
 
 This preserves the electrical response while still estimating the underlying slow drift.
 
@@ -235,13 +255,13 @@ Transient peaks in the quiet interval can also distort the slow trend.
 
 A point is considered a candidate peak when
 
-$$
+```math
 r_i
 >
 \operatorname{median}(r)
 +
 3\sigma_{\mathrm{quiet}}
-$$
+```
 
 and is excluded from estimation of the slow baseline trend.
 
@@ -251,13 +271,13 @@ and is excluded from estimation of the slow baseline trend.
 
 For the second protected interval, 80–100 s, the baseline is frozen at the final pre-response level:
 
-$$
+```math
 B(t)
 =
 B(t_{\mathrm{pre}})
 \qquad
 80\leq t\leq100
-$$
+```
 
 This prevents a post-response slope from being subtracted from the glutamate response.
 
@@ -267,15 +287,15 @@ This prevents a post-response slope from being subtracted from the glutamate res
 
 First,
 
-$$
+```math
 F_{\mathrm{residual}}(t)
 =
 F_{\mathrm{raw}}(t)-B(t)
-$$
+```
 
 The residual is then anchored using the median of non-peak points in the quiet region:
 
-$$
+```math
 F_{\mathrm{corr}}(t)
 =
 F_{\mathrm{raw}}(t)
@@ -283,7 +303,7 @@ F_{\mathrm{raw}}(t)
 B(t)
 -
 A_{\mathrm{quiet}}
-$$
+```
 
 This is the principal operation that converts a strongly declining raw baseline into an approximately flat corrected baseline while preserving event-related peaks.
 
@@ -293,18 +313,18 @@ This is the principal operation that converts a strongly declining raw baseline 
 
 The initial corrected baseline is
 
-$$
+```math
 F_{\mathrm{initial}}
 =
 \operatorname{median}
 \left[
 F_{\mathrm{corr}}(t)
 \right]_{0-20\,\mathrm{s}}
-$$
+```
 
 During 80–100 s the corrected trace can optionally be floored:
 
-$$
+```math
 F_{\mathrm{corr}}(t)
 =
 \max
@@ -312,7 +332,7 @@ F_{\mathrm{corr}}(t)
 F_{\mathrm{corr}}(t),
 F_{\mathrm{initial}}
 \right]
-$$
+```
 
 This prevents the corrected glutamate-period trace from being pushed artificially below its initial baseline.
 
@@ -324,41 +344,41 @@ This prevents the corrected glutamate-period trace from being pushed artificiall
 
 For an already corrected trace:
 
-$$
+```math
 \bar{F}_{\mathrm{baseline}}
 =
 \operatorname{mean}
 \left[
 F_{\mathrm{corr}}(t)
 \right]_{0-20\,\mathrm{s}}
-$$
+```
 
 The electrical peak is
 
-$$
+```math
 F_{\mathrm{peak}}
 =
 \max
 \left[
 F_{\mathrm{corr}}(t)
 \right]_{25-35\,\mathrm{s}}
-$$
+```
 
 and therefore
 
-$$
+```math
 \Delta F
 =
 F_{\mathrm{peak}}
 -
 \bar{F}_{\mathrm{baseline}}
-$$
+```
 
 The current whole-tumor response classification is
 
-$$
+```math
 \boxed{\Delta F\geq5}
-$$
+```
 
 One tested case corresponds to one `tumorN_whole` trace.
 
@@ -370,37 +390,37 @@ The threshold of 5 is an **absolute signal-unit threshold** and should be valida
 
 The baseline noise is
 
-$$
+```math
 \sigma_{\mathrm{baseline}}
 =
 \operatorname{SD}
 \left[
 F_{\mathrm{corr}}(t)
 \right]_{0-20\,\mathrm{s}}
-$$
+```
 
 and the response-to-noise score is
 
-$$
+```math
 S
 =
 \frac{\Delta F}
 {\sigma_{\mathrm{baseline}}}
-$$
+```
 
 The earlier noise-adaptive criterion corresponds to
 
-$$
+```math
 \Delta F
 \geq
 3\sigma_{\mathrm{baseline}}
-$$
+```
 
 or equivalently
 
-$$
+```math
 S\geq3
-$$
+```
 
 The absolute $\Delta F\geq5$ criterion and the noise-normalized criterion answer different questions and are intentionally retained separately.
 
@@ -410,7 +430,7 @@ The absolute $\Delta F\geq5$ criterion and the noise-normalized criterion answer
 
 For comparing temporal profile shape, a corrected trace can be scaled to 0–1:
 
-$$
+```math
 y_{\mathrm{norm}}(t)
 =
 \frac{
@@ -418,7 +438,7 @@ y_{\mathrm{corr}}(t)-\min\left(y_{\mathrm{corr}}\right)
 }{
 \max\left(y_{\mathrm{corr}}\right)-\min\left(y_{\mathrm{corr}}\right)
 }
-$$
+```
 
 This transformation is used for visualization and profile averaging. It is **not** the biological response threshold and should not be confused with $\Delta F$ or the robust z-score.
 
@@ -430,21 +450,21 @@ Individual profiles are interpolated onto a common time grid.
 
 At each time point,
 
-$$
+```math
 \bar{F}(t)
 =
 \frac{1}{n(t)}
 \sum_{i=1}^{n(t)}F_i(t)
-$$
+```
 
 and
 
-$$
+```math
 \operatorname{SEM}(t)
 =
 \frac{\operatorname{SD}(t)}
 {\sqrt{n(t)}}
-$$
+```
 
 The cell-line profile is therefore shown as mean $\pm$ SEM.
 
@@ -456,22 +476,22 @@ By default, the model-level average uses **whole-cell tumor traces**, rather tha
 
 For each cell-line model,
 
-$$
+```math
 f_{\mathrm{positive}}
 =
 \frac{N_{\mathrm{positive}}}
 {N_{\mathrm{tested}}}
-$$
+```
 
 and
 
-$$
+```math
 \%\mathrm{positive}
 =
 100
 \times
 f_{\mathrm{positive}}
-$$
+```
 
 The downstream analysis reports both tumor-profile-level and field-of-view-level summaries.
 
