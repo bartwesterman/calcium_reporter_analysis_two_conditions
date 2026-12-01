@@ -141,7 +141,9 @@ A lower/central percentile of these ratios is used to reduce inflation caused by
 
 ### Illustrative effect of spectral correction
 
-![Red-to-green bleed-through correction](figures/workflow_step_1.jpg)
+<img src="figures/workflow_step_1.jpg"
+     alt="Red-to-green bleed-through correction"
+     width="700">
 
 
 ---
