@@ -148,7 +148,7 @@ A lower/central percentile of these ratios is used to reduce inflation caused by
 
 ### Illustrative effect of spectral correction
 
-![Illustrative red-to-green bleed-through correction](figures/02_bleedthrough_correction.svg)
+![Red-to-green bleed-through correction](figures/workflow_step_1.jpg)
 
 
 ---
@@ -323,7 +323,13 @@ This is the principal operation that converts a strongly declining raw baseline 
 
 The example deliberately contains a pronounced downward fluorescence drift. The estimated baseline follows the slow trend while the response windows remain protected.
 
-![Guarded baseline correction preserving the stimulation responses](figures/03_guarded_baseline_correction.svg)
+![Guarded baseline estimation](figures/workflow_step_2.jpg)
+
+### Baseline subtraction and quiet anchoring
+
+The estimated baseline is then subtracted and the residual is anchored using a quiet interval.
+
+![Baseline subtraction and quiet anchoring](figures/workflow_step_3.jpg)
 
 
 ---
@@ -465,13 +471,9 @@ This transformation is used for visualization and profile averaging. It is **not
 
 These two transformations have different purposes: 0–1 normalization compares temporal profile shape, whereas the z-score expresses event magnitude relative to baseline noise.
 
-![Comparison of display normalization and event z-score](figures/04_display_vs_zscore_normalization.svg)
+![Robust z-score](figures/workflow_step_4.jpg)
 
-### Worked example
-
-The same illustrative tumor-cell trace is shown before correction, after guarded baseline correction, and after 0–1 display normalization.
-
-![Worked normalization example for one tumor-cell profile](figures/05_worked_example.svg)
+![Display normalization and absolute delta-F classification](figures/workflow_step_5.jpg)
 
 
 ---
@@ -499,6 +501,8 @@ and
 ```
 
 The cell-line profile is therefore shown as mean $\pm$ SEM.
+
+![Cell-line average profile](figures/workflow_step_6.jpg)
 
 By default, the model-level average uses **whole-cell tumor traces**, rather than hotspot or top-percentile traces, so that one biological cell is not counted multiple times.
 
