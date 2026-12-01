@@ -52,8 +52,8 @@ def panel_base(title, filename, formula_lines, explanation, software, figsize=(1
     y=0.80
     for line in formula_lines:
         fig.text(0.055,y,line,fontsize=20,ha="left",va="top")
-        y-=0.075
-    fig.text(0.04,0.14,explanation,fontsize=20,ha="left",va="top",wrap=True)
+        y-=0.10
+    fig.text(0.04,0.20,explanation,fontsize=20,ha="left",va="top",wrap=True)
     box=FancyBboxPatch((0.04,0.035),0.92,0.07,transform=fig.transFigure,
         boxstyle="round,pad=0.01,rounding_size=0.012",facecolor="#f5f5f5",
         edgecolor="#d8dfdf",linewidth=1.5)
@@ -86,7 +86,7 @@ fig=panel_base(
   r"$B(t)=B_L+(B_R-B_L)\frac{t-t_L}{t_R-t_L}$"],
  "Estimates the strong downward drift while protecting the\nelectrical and glutamate response windows.",
  "NumPy")
-ax=fig.add_axes([0.25,0.34,0.52,0.34]); stim_spans(ax)
+ax=fig.add_axes([0.25,0.34,0.52,0.31]); stim_spans(ax)
 ax.plot(t,green_true,lw=2.2,label="Input after crosstalk correction")
 ax.plot(t,baseline,lw=2.5,label="Estimated baseline B(t)")
 ax.set_xlim(0,110); ax.set_ylim(15,39); ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("Signal",fontsize=13)
@@ -99,7 +99,7 @@ fig=panel_base(
  [r"$F_{\mathrm{corr}}(t)=F_{\mathrm{raw}}(t)-B(t)-A_{\mathrm{quiet}}$"],
  "Subtracts the estimated drift. This is the step that flattens the\n≈20–30° downward baseline.",
  "NumPy")
-ax=fig.add_axes([0.25,0.34,0.52,0.34]); stim_spans(ax)
+ax=fig.add_axes([0.25,0.34,0.52,0.31]); stim_spans(ax)
 ax.plot(t,green_true,lw=2.0,alpha=.55,label="Drifting input")
 ax.plot(t,corr,lw=2.5,label="Corrected trace")
 ax.axhline(0,lw=1,color="black",alpha=.7)
@@ -113,7 +113,7 @@ fig=panel_base(
  [r"$z(t)=\frac{F(t)-\mathrm{median}(F_{\mathrm{baseline}})}{1.4826\,\mathrm{MAD}(F_{\mathrm{baseline}})}$"],
  "Expresses each response in units of baseline noise; z ≥ 3\nmarks a strong candidate response.",
  "NumPy")
-ax=fig.add_axes([0.27,0.34,0.52,0.34]); stim_spans(ax)
+ax=fig.add_axes([0.27,0.34,0.52,0.31]); stim_spans(ax)
 ax.plot(t,z,lw=2.4); ax.axhline(3,lw=1.6,ls="--")
 ax.set_xlim(0,110); ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("z",fontsize=13)
 ax.tick_params(labelsize=11); ax.grid(alpha=.22)
@@ -126,7 +126,7 @@ fig=panel_base(
   r"$\Delta F=F_{\mathrm{peak},25\!:\!35s}-\overline{F}_{0\!:\!20s},\qquad \mathrm{positive\ if}\ \Delta F\geq5$"],
  "Scales profile shape to 0–1 for display and applies the absolute\nΔF ≥ 5 response criterion.",
  "NumPy")
-ax=fig.add_axes([0.27,0.34,0.52,0.34]); stim_spans(ax)
+ax=fig.add_axes([0.27,0.34,0.52,0.31]); stim_spans(ax)
 ax.plot(t,norm,lw=2.4); ax.set_xlim(0,110); ax.set_ylim(-.05,1.05)
 ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("0–1",fontsize=13)
 ax.tick_params(labelsize=11); ax.grid(alpha=.22)
@@ -148,7 +148,7 @@ fig=panel_base(
  [r"$\overline{F}(t)=\frac{1}{n(t)}\sum_{i=1}^{n(t)}F_i(t),\qquad SEM(t)=\frac{SD(t)}{\sqrt{n(t)}}$"],
  "Combines normalized individual profiles into a model-level\nmean trajectory with SEM.",
  "NumPy • Matplotlib")
-ax=fig.add_axes([0.27,0.34,0.52,0.34]); stim_spans(ax)
+ax=fig.add_axes([0.27,0.34,0.52,0.31]); stim_spans(ax)
 for row in P: ax.plot(t,row,lw=.8,alpha=.35)
 ax.fill_between(t,mean-sem,mean+sem,alpha=.18,label="± SEM")
 ax.plot(t,mean,lw=3,label="Mean profile")
