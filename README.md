@@ -58,13 +58,6 @@ The image-processing workflow extracts:
 - top-percentile tumor response traces as a backup for small/diffuse responses;
 - neuron–tumor temporal correlations around the electrical event.
 
-### Illustrative raw signal
-
-The figures below are **synthetic examples** used to demonstrate the processing logic. They are not experimental measurements.
-
-![Representative raw red-neuron and green-tumor fluorescence](figures/01_raw_two_channel.svg)
-
-
 ---
 
 ## Software
