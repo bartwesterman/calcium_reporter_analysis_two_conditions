@@ -77,7 +77,7 @@ ax.plot(t,tumor_corr,lw=2.4,ls="--",label="Corrected tumor signal")
 ax.plot(t,red,lw=2.0,label="Neural signal")
 ax.set_xlim(0,110); ax.set_xlabel("Time (sec)",fontsize=14); ax.set_ylabel("Signal",fontsize=14)
 ax.tick_params(labelsize=12); ax.legend(fontsize=10,loc="upper right"); ax.grid(alpha=.22)
-fig.savefig(OUT/"workflow_step_1.jpg",dpi=100,quality=92); plt.close(fig)
+fig.savefig(OUT/"workflow_step_1.jpg",dpi=100,pil_kwargs={"quality":92}); plt.close(fig)
 
 # 2
 fig=panel_base(
@@ -91,7 +91,7 @@ ax.plot(t,green_true,lw=2.2,label="Input after crosstalk correction")
 ax.plot(t,baseline,lw=2.5,label="Estimated baseline B(t)")
 ax.set_xlim(0,110); ax.set_ylim(15,39); ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("Signal",fontsize=13)
 ax.tick_params(labelsize=11); ax.legend(fontsize=9,loc="upper right"); ax.grid(alpha=.22)
-fig.savefig(OUT/"workflow_step_2.jpg",dpi=100,quality=92); plt.close(fig)
+fig.savefig(OUT/"workflow_step_2.jpg",dpi=100,pil_kwargs={"quality":92}); plt.close(fig)
 
 # 3
 fig=panel_base(
@@ -105,7 +105,7 @@ ax.plot(t,corr,lw=2.5,label="Corrected trace")
 ax.axhline(0,lw=1,color="black",alpha=.7)
 ax.set_xlim(0,110); ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("Corrected",fontsize=13)
 ax.tick_params(labelsize=11); ax.legend(fontsize=9,loc="upper right"); ax.grid(alpha=.22)
-fig.savefig(OUT/"workflow_step_3.jpg",dpi=100,quality=92); plt.close(fig)
+fig.savefig(OUT/"workflow_step_3.jpg",dpi=100,pil_kwargs={"quality":92}); plt.close(fig)
 
 # 4
 fig=panel_base(
@@ -117,7 +117,7 @@ ax=fig.add_axes([0.27,0.34,0.52,0.34]); stim_spans(ax)
 ax.plot(t,z,lw=2.4); ax.axhline(3,lw=1.6,ls="--")
 ax.set_xlim(0,110); ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("z",fontsize=13)
 ax.tick_params(labelsize=11); ax.grid(alpha=.22)
-fig.savefig(OUT/"workflow_step_4.jpg",dpi=100,quality=92); plt.close(fig)
+fig.savefig(OUT/"workflow_step_4.jpg",dpi=100,pil_kwargs={"quality":92}); plt.close(fig)
 
 # 5
 fig=panel_base(
@@ -130,7 +130,7 @@ ax=fig.add_axes([0.27,0.34,0.52,0.34]); stim_spans(ax)
 ax.plot(t,norm,lw=2.4); ax.set_xlim(0,110); ax.set_ylim(-.05,1.05)
 ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("0–1",fontsize=13)
 ax.tick_params(labelsize=11); ax.grid(alpha=.22)
-fig.savefig(OUT/"workflow_step_5.jpg",dpi=100,quality=92); plt.close(fig)
+fig.savefig(OUT/"workflow_step_5.jpg",dpi=100,pil_kwargs={"quality":92}); plt.close(fig)
 
 # 6
 profiles=[]
@@ -154,6 +154,6 @@ ax.fill_between(t,mean-sem,mean+sem,alpha=.18,label="± SEM")
 ax.plot(t,mean,lw=3,label="Mean profile")
 ax.set_xlim(0,110); ax.set_ylim(-.05,1.05); ax.set_xlabel("Time (s)",fontsize=13); ax.set_ylabel("Normalized",fontsize=13)
 ax.tick_params(labelsize=11); ax.legend(fontsize=9,loc="upper right"); ax.grid(alpha=.22)
-fig.savefig(OUT/"workflow_step_6.jpg",dpi=100,quality=92); plt.close(fig)
+fig.savefig(OUT/"workflow_step_6.jpg",dpi=100,pil_kwargs={"quality":92}); plt.close(fig)
 
 print("Generated six workflow JPGs in figures/")
