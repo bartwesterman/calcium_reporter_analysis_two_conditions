@@ -143,7 +143,7 @@ A lower/central percentile of these ratios is used to reduce inflation caused by
 
 <img src="figures/workflow_step_1.jpg"
      alt="Red-to-green bleed-through correction"
-     width="300">
+     width="500">
 
 
 ---
@@ -318,13 +318,17 @@ This is the principal operation that converts a strongly declining raw baseline 
 
 The example deliberately contains a pronounced downward fluorescence drift. The estimated baseline follows the slow trend while the response windows remain protected.
 
-![Guarded baseline estimation](figures/workflow_step_2.jpg)
+<img src="figures/workflow_step_2.jpg"
+     alt="Red-to-green bleed-through correction"
+     width="500">
 
 ### Baseline subtraction and quiet anchoring
 
 The estimated baseline is then subtracted and the residual is anchored using a quiet interval.
 
-![Baseline subtraction and quiet anchoring](figures/workflow_step_3.jpg)
+<img src="figures/workflow_step_3.jpg"
+     alt="Red-to-green bleed-through correction"
+     width="500">
 
 
 ---
@@ -466,9 +470,13 @@ This transformation is used for visualization and profile averaging. It is **not
 
 These two transformations have different purposes: 0–1 normalization compares temporal profile shape, whereas the z-score expresses event magnitude relative to baseline noise.
 
-![Robust z-score](figures/workflow_step_4.jpg)
+<img src="figures/workflow_step_4.jpg"
+     alt="Red-to-green bleed-through correction"
+     width="500">
 
-![Display normalization and absolute delta-F classification](figures/workflow_step_5.jpg)
+<img src="figures/workflow_step_5.jpg"
+     alt="Red-to-green bleed-through correction"
+     width="500">
 
 
 ---
@@ -497,7 +505,9 @@ and
 
 The cell-line profile is therefore shown as mean $\pm$ SEM.
 
-![Cell-line average profile](figures/workflow_step_6.jpg)
+<img src="figures/workflow_step_6.jpg"
+     alt="Red-to-green bleed-through correction"
+     width="500">
 
 By default, the model-level average uses **whole-cell tumor traces**, rather than hotspot or top-percentile traces, so that one biological cell is not counted multiple times.
 
