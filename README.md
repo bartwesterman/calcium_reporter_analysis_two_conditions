@@ -4,7 +4,7 @@ This repository describes a two-stage workflow for analysing live-cell calcium-i
 
 <img src="figures/Workflow_overview.jpg"
      alt="Red-to-green bleed-through correction"
-     width="800">
+     width="1000">
      
 The acquisition design assumes an **electrical stimulus at approximately 30–35 s** followed by a **glutamate stimulus around 90–100 s**.
 
