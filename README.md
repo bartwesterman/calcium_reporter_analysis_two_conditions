@@ -206,7 +206,9 @@ At the image-analysis stage, a tumor hotspot is considered positive when the con
 
 ---
 
-# Stage 2 — guarded baseline correction
+# Stage 2 — trace normalization and cell-line summarization
+
+## Guarded baseline correction
 
 The exported `*_traces.csv` files are analysed separately so that normalization can be modified without repeating image registration and segmentation.
 
@@ -359,9 +361,9 @@ This prevents the corrected glutamate-period trace from being pushed artificiall
 
 ---
 
-# Response metrics
+## Response metrics
 
-## Absolute electrical-response delta
+### Absolute electrical-response delta
 
 For an already corrected trace:
 
@@ -407,7 +409,7 @@ The threshold of 5 is an **absolute signal-unit threshold** and should be valida
 
 ---
 
-## Response-to-noise score
+### Response-to-noise score
 
 The baseline noise is
 
@@ -447,7 +449,7 @@ The absolute $\Delta F\geq5$ criterion and the noise-normalized criterion answer
 
 ---
 
-# Display normalization
+## Display normalization
 
 For comparing temporal profile shape, a corrected trace can be scaled to 0–1:
 
@@ -478,7 +480,7 @@ These two transformations have different purposes: 0–1 normalization compares 
 
 ---
 
-# Cell-line average profiles
+## Cell-line average profiles
 
 Individual profiles are interpolated onto a common time grid.
 
@@ -510,7 +512,7 @@ By default, the model-level average uses **whole-cell tumor traces**, rather tha
 
 ---
 
-# Positive-response summary
+## Positive-response summary
 
 For each cell-line model,
 
@@ -535,7 +537,7 @@ The downstream analysis reports both tumor-profile-level and field-of-view-level
 
 ---
 
-# Conceptual distinction between the normalized quantities
+## Conceptual distinction between the normalized quantities
 
 The workflow deliberately keeps three scales separate:
 
