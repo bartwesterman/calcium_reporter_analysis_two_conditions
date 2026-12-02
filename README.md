@@ -4,25 +4,20 @@ This repository describes a two-stage workflow for analysing live-cell calcium-i
 
 The acquisition design assumes an **electrical stimulus at approximately 30–35 s** followed by a **glutamate stimulus around 90–100 s**.
 
-The workflow addresses several practical problems:
+## Getting started
 
-1. red neuronal fluorescence can bleed into the green tumor channel;
-2. cells can drift during time-lapse acquisition;
-3. whole-cell tumor averages can miss spatially restricted subcellular responses;
-4. fluorescence traces can show a substantial slow downward baseline drift;
-5. event strength should be expressed relative to baseline noise as well as in absolute signal units;
-6. multiple fields of view need to be combined without counting several derived ROIs from the same tumor cell as independent observations.
+**New user? Start here:** [**Anaconda + Jupyter environment setup →**](SETUP.md)
 
-The analysis is therefore separated into:
+The short setup guide explains how to create a dedicated Anaconda environment, install all required Python packages, register the environment in Jupyter, and start Jupyter Notebook.
 
-- **Stage 1 — raw image quantification**
-- **Stage 2 — trace normalization and cell-line summarization**
+After installation:
 
-> GitHub math note: inline mathematics uses `$...# Red-neuron / green-tumor calcium-imaging analysis
+1. edit the input and output paths in the **USER SETTINGS** section of `scripts/step1_red_green_calcium_quantification.py`;
+2. run **Step 1** to quantify the red/green time-lapse recordings and generate trace files;
+3. run `scripts/step2_gsc38_cnqx_ap5_comparison.py` for the downstream comparison and summary plots.
 
-This repository describes a two-stage workflow for analysing live-cell calcium-imaging experiments in which **neurons carry a red fluorescent reporter** and **tumor cells carry a green fluorescent reporter**.
-
-The acquisition design assumes an **electrical stimulus at approximately 30–35 s** followed by a **glutamate stimulus around 90–100 s**.
+> [!TIP]
+> If this is your first time using the repository, follow [SETUP.md](SETUP.md) before running either script. No GPU is required.
 
 The workflow addresses several practical problems:
 
@@ -38,7 +33,7 @@ The analysis is therefore separated into:
 - **Stage 1 — raw image quantification**
 - **Stage 2 — trace normalization and cell-line summarization**
 
-> ; multiline display equations use GitHub's fenced `math` blocks.
+> GitHub math note: inline mathematics uses `$...$`; multiline display equations use GitHub's fenced `math` blocks.
 
 ---
 
