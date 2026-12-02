@@ -45,7 +45,7 @@ If the command prints `Environment OK`, the main dependencies are available.
 > jupyter notebook
 > ```
 
-## 6. Save the script using a numbers and clear descriptions
+## 6. Save the script using a number and clear and unique description
 
 When the script has been edited and when it works properly, save it under a unique namen using a chronolical number or date yyyy_mm_dd followed by a short description what the script does. Repeat this for new scripts and keep all analyses organized. 
 
