@@ -77,6 +77,8 @@ The image-processing workflow extracts:
 
 No GPU is required.
 
+**Installation:** see [SETUP.md](SETUP.md) for a short Anaconda/Jupyter setup guide.
+
 ---
 
 # Stage 1 — raw image quantification
