@@ -4,7 +4,7 @@ The analysis can be run in a dedicated Anaconda environment. A GPU is not requir
 
 ## 1. Open Anaconda Prompt
 
-On Windows, open **Anaconda Prompt** from the Start menu.
+On Windows or Mac, open **Anaconda Prompt** from the Start menu.
 
 ## 2. Download the repository to your Windows user folder
 
