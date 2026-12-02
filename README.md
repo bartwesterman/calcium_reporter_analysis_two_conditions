@@ -2,8 +2,7 @@
 
 This repository describes a two-stage workflow for analysing live-cell calcium-imaging experiments in which **neurons carry a red fluorescent reporter** and **tumor cells carry a green fluorescent reporter**.
 
-
-<img src="figuresWorkflow_overview2.jpg"
+<img src="figures/Workflow_overview2.jpg"
      alt="Red-to-green bleed-through correction"
      width="500">
      
