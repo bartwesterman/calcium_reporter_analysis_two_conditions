@@ -10,6 +10,8 @@ The acquisition design assumes an **electrical stimulus at approximately 30–35
 
 The short setup guide explains how to create a dedicated Anaconda environment, install all required Python packages, register the environment in Jupyter, and start Jupyter Notebook.
 
+By default, keep the complete repository in `C:\\Users\\<your-user-name>\\calcium_reporter_analysis_two_conditions\\` so that scripts, figures, notebooks and other project source files are collected in one location.
+
 After installation:
 
 1. edit the input and output paths in the **USER SETTINGS** section of `scripts/step1_red_green_calcium_quantification.py`;
