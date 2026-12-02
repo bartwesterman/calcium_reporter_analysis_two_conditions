@@ -2,6 +2,11 @@
 
 This repository describes a two-stage workflow for analysing live-cell calcium-imaging experiments in which **neurons carry a red fluorescent reporter** and **tumor cells carry a green fluorescent reporter**.
 
+
+<img src="figuresWorkflow_overview2.jpg"
+     alt="Red-to-green bleed-through correction"
+     width="500">
+     
 The acquisition design assumes an **electrical stimulus at approximately 30–35 s** followed by a **glutamate stimulus around 90–100 s**.
 
 ## Getting started
