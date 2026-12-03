@@ -39,13 +39,12 @@ If the command prints `Environment OK`, the main dependencies are available.
 > [!TIP]
 > ### Start Jupyter Notebook
 >
-> I would advise to use all scripts in a single root folder to keep oversight of your scripts and ranks them in a numerical way
+> I would advise to use all scripts in a single root folder to keep oversight of your scripts by ranking them in a numerical way. Save output in a folder with the same numerical number so that all is traceable. 
 > 
 > Activate the environment and start Jupyter:
 >
 > ```bash
 > conda activate calcium_imaging
-> cd %USERPROFILE%\
 > jupyter notebook
 > ```
 >
