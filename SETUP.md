@@ -14,7 +14,7 @@ conda create -n calcium_imaging python=3.12 -y
 conda activate calcium_imaging
 ```
 
-## 3. Install the required packages
+## 3. Install the required packages (only once)
 
 ```bash
 conda install -c conda-forge numpy scipy scikit-image matplotlib tifffile openpyxl opencv nd2 dask notebook ipykernel -y
@@ -22,13 +22,13 @@ conda install -c conda-forge numpy scipy scikit-image matplotlib tifffile openpy
 
 The main analysis scripts use NumPy, SciPy, scikit-image, OpenCV, Matplotlib, tifffile, the Nikon ND2 reader, and openpyxl. Dask is included for ND2/lazy-array support.
 
-## 4. Register the environment in Jupyter
+## 4. Register the environment in Jupyter (only once)
 
 ```bash
 python -m ipykernel install --user --name calcium_imaging --display-name "Python (calcium_imaging)"
 ```
 
-## 5. Check the installation
+## 5. Check the installation (only once)
 
 ```bash
 python -c "import cv2, matplotlib, numpy, tifffile, nd2, scipy, skimage, openpyxl; print('Environment OK')"
